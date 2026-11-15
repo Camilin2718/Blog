@@ -21,7 +21,7 @@ export function MainLayout({ children, blogMeta, theme, onToggleTheme }) {
         technologyName={blogMeta.technologyName}
       />
 
-      {/* Botón flotante para volver arriba */}
+      {/* Botón flotante para subir al comienzo */}
       <ScrollToTopButton />
     </div>
   );

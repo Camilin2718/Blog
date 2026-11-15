@@ -1,16 +1,24 @@
-import { ArrowRight, Cpu, Layers, Rocket } from 'lucide-react';
+import { ArrowRight, Cpu, Layers, Newspaper, Rocket } from 'lucide-react';
 import { Badge, Button, Heading, SurfaceCard } from '../atoms';
 
 const CARDS = [
   {
-    to: '/',
+    to: '/entrada',
+    badge: 'Entrada Publicada',
+    icon: Newspaper,
+    title: 'La importancia de la IA en la actualidad',
+    description:
+      'Relevancia contemporánea de la tecnología y aspectos clave en la actualidad.',
+    cta: 'Leer entrada de blog',
+  },
+  {
+    to: '/que-es',
     badge: 'Página 1',
     icon: Cpu,
     title: '1. ¿Qué es la inteligencia artificial?',
     description:
-      'Definición fundamental, características principales e importancia de la tecnología en la actualidad.',
-    cta: 'Sección actual',
-    isCurrent: true,
+      'Definición fundamental y características principales de la tecnología.',
+    cta: 'Explorar Página 1',
   },
   {
     to: '/ventajas',
@@ -19,18 +27,16 @@ const CARDS = [
     title: '2. Ventajas y aplicaciones',
     description:
       'Beneficios clave y casos prácticos en educación, empresas y la vida cotidiana.',
-    cta: 'Ir a Ventajas y usos',
-    isCurrent: false,
+    cta: 'Explorar Página 2',
   },
   {
     to: '/retos-futuro',
     badge: 'Página 3',
     icon: Rocket,
-    title: '3. Retos, futuro y opinión personal',
+    title: '3. Retos y tendencias futuras',
     description:
-      'Desafíos críticos, riesgos, tendencias emergentes y postura crítica de la autora.',
-    cta: 'Ir a Retos y opinión',
-    isCurrent: false,
+      'Desafíos críticos, riesgos asociados, tendencias y opinión personal de la autora.',
+    cta: 'Explorar Página 3',
   },
 ];
 
@@ -41,12 +47,12 @@ export function PageNavigationCards({ technologyName }) {
         <div>
           <Heading level={2}>Estructura completa del blog</Heading>
           <p style={{ margin: '0.35rem 0 0', color: 'var(--text-secondary)' }}>
-            Explora las 3 páginas académicas sobre <strong>{technologyName}</strong>.
+            Explora la entrada oficial y las 3 páginas temáticas sobre <strong>{technologyName}</strong>.
           </p>
         </div>
       </div>
 
-      <div className="grid-3">
+      <div className="grid-2">
         {CARDS.map((card) => {
           const Icon = card.icon;
           return (
@@ -62,25 +68,9 @@ export function PageNavigationCards({ technologyName }) {
                   {card.description}
                 </p>
                 <div style={{ marginTop: '0.5rem' }}>
-                  {card.isCurrent ? (
-                    <span
-                      style={{
-                        display: 'inline-block',
-                        fontSize: '0.85rem',
-                        fontWeight: 600,
-                        color: 'var(--accent-primary)',
-                        padding: '0.45rem 0.65rem',
-                        background: 'var(--bg-surface-alt)',
-                        borderRadius: 'var(--radius-sm)',
-                      }}
-                    >
-                      Página activa
-                    </span>
-                  ) : (
-                    <Button to={card.to} variant="secondary" icon={ArrowRight}>
-                      {card.cta}
-                    </Button>
-                  )}
+                  <Button to={card.to} variant="secondary" icon={ArrowRight}>
+                    {card.cta}
+                  </Button>
                 </div>
               </div>
             </SurfaceCard>

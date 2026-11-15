@@ -3,9 +3,11 @@ import { createPortal } from 'react-dom';
 import { Link, useLocation } from 'react-router-dom';
 import {
   Cpu,
+  Home,
   Layers,
   Menu,
   Moon,
+  Newspaper,
   Rocket,
   Sun,
   X,
@@ -13,7 +15,9 @@ import {
 import { Button, NavLinkItem } from '../atoms';
 
 const NAV_ITEMS = [
-  { to: '/', label: '1. ¿Qué es?', icon: Cpu },
+  { to: '/', label: 'Inicio', icon: Home },
+  { to: '/entrada', label: 'Entrada del blog', icon: Newspaper },
+  { to: '/que-es', label: '1. ¿Qué es?', icon: Cpu },
   { to: '/ventajas', label: '2. Ventajas y usos', icon: Layers },
   { to: '/retos-futuro', label: '3. Retos y futuro', icon: Rocket },
 ];
@@ -21,25 +25,41 @@ const NAV_ITEMS = [
 export function Navbar({ blogTitle, theme, onToggleTheme }) {
   const { pathname } = useLocation();
   const navRef = useRef(null);
+  const progressBarRef = useRef(null);
   const [indicator, setIndicator] = useState({ left: 0, width: 0, ready: false });
   const [mobileMenuOpen, setMobileMenuOpen] = useState(false);
-  const [scrollProgress, setScrollProgress] = useState(0);
 
-  // Barra de progreso de lectura ligada al scroll
+  // Barra de progreso de lectura ligada al scroll con requestAnimationFrame (sin re-renders reactivos)
   useEffect(() => {
+    let ticking = false;
     const handleScroll = () => {
-      const totalHeight = document.documentElement.scrollHeight - window.innerHeight;
-      if (totalHeight > 0) {
-        const current = (window.scrollY / totalHeight) * 100;
-        setScrollProgress(Math.min(100, Math.max(0, current)));
-      } else {
-        setScrollProgress(0);
+      if (!ticking) {
+        window.requestAnimationFrame(() => {
+          const scrollY = window.pageYOffset || document.documentElement.scrollTop || document.body.scrollTop || 0;
+          const docHeight = Math.max(
+            document.body.scrollHeight,
+            document.documentElement.scrollHeight,
+            document.body.offsetHeight,
+            document.documentElement.offsetHeight
+          );
+          const totalHeight = docHeight - window.innerHeight;
+          const current = totalHeight > 0 ? (scrollY / totalHeight) * 100 : 0;
+          if (progressBarRef.current) {
+            progressBarRef.current.style.width = `${Math.min(100, Math.max(0, current))}%`;
+          }
+          ticking = false;
+        });
+        ticking = true;
       }
     };
 
     window.addEventListener('scroll', handleScroll, { passive: true });
+    window.addEventListener('resize', handleScroll, { passive: true });
     handleScroll();
-    return () => window.removeEventListener('scroll', handleScroll);
+    return () => {
+      window.removeEventListener('scroll', handleScroll);
+      window.removeEventListener('resize', handleScroll);
+    };
   }, [pathname]);
 
   // Cerrar el menú móvil al cambiar de ruta
@@ -90,8 +110,9 @@ export function Navbar({ blogTitle, theme, onToggleTheme }) {
     <header className="navbar">
       {/* Barra de progreso de lectura interactiva */}
       <div
+        ref={progressBarRef}
         className="navbar__progress-bar"
-        style={{ width: `${scrollProgress}%` }}
+        style={{ width: '0%' }}
         aria-hidden="true"
       />
 
@@ -134,7 +155,7 @@ export function Navbar({ blogTitle, theme, onToggleTheme }) {
             aria-label="Cambiar modo de tema"
             title={theme === 'dark' ? 'Cambiar a modo claro' : 'Cambiar a modo oscuro'}
           >
-            {theme === 'dark' ? <Sun size={17} /> : <Moon size={17} />}
+            {theme === 'dark' ? <Sun size={19} /> : <Moon size={19} />}
             <span className="navbar__theme-label">
               {theme === 'dark' ? 'Modo Claro' : 'Modo Oscuro'}
             </span>
@@ -148,7 +169,7 @@ export function Navbar({ blogTitle, theme, onToggleTheme }) {
             aria-label={mobileMenuOpen ? 'Cerrar menú' : 'Abrir menú'}
             aria-expanded={mobileMenuOpen}
           >
-            {mobileMenuOpen ? <X size={22} /> : <Menu size={22} />}
+            {mobileMenuOpen ? <X size={24} /> : <Menu size={24} />}
           </button>
         </div>
       </div>

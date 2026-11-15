@@ -12,7 +12,9 @@ export function Footer({ blogTitle, studentName, institution, technologyName }) 
         </div>
 
         <nav aria-label="Enlaces del pie de página" style={{ display: 'flex', gap: '1rem', flexWrap: 'wrap' }}>
-          <Link to="/">1. ¿Qué es?</Link>
+          <Link to="/">Inicio</Link>
+          <Link to="/entrada">Entrada del blog</Link>
+          <Link to="/que-es">1. ¿Qué es?</Link>
           <Link to="/ventajas">2. Ventajas y usos</Link>
           <Link to="/retos-futuro">3. Retos y futuro</Link>
         </nav>

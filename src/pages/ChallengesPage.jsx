@@ -2,6 +2,7 @@ import { useState } from 'react';
 import {
   AlertTriangle,
   ArrowLeft,
+  ArrowRight,
   Check,
   CheckCircle2,
   Copy,
@@ -285,8 +286,8 @@ export function ChallengesPage() {
         <Button to="/ventajas" variant="secondary" icon={ArrowLeft}>
           Anterior: 2. Ventajas y aplicaciones
         </Button>
-        <Button to="/" variant="primary" icon={Home}>
-          Volver al Inicio (1. ¿Qué es?)
+        <Button to="/entrada" variant="primary" icon={ArrowRight}>
+          Ver Entrada: La importancia de la IA
         </Button>
       </div>
     </div>

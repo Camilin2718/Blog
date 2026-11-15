@@ -1,5 +1,7 @@
 /**
  * ARCHIVO CENTRAL DE CONTENIDO DEL BLOG
+ * Toda la información proviene estrictamente del documento original (informatica.docx)
+ * Elaborado por: Maria Mónica Calderón González - Institución Universitaria ITM
  */
 
 export const blogContent = {
@@ -16,11 +18,31 @@ export const blogContent = {
     bannerAlt: 'Robots industriales automatizados en línea de ensamblaje y logística',
   },
 
-  // 1. ¿Qué es la inteligencia artificial?
+  // ENTRADA PUBLICADA OFICIAL DEL BLOG (Requerida por la pauta académica)
+  mainPost: {
+    category: 'Entrada Publicada',
+    badge: null,
+    title: 'La importancia de la inteligencia artificial en la actualidad',
+    subtitle: 'Relevancia contemporánea de la tecnología y aspectos clave en la sociedad.',
+    publishDate: '15 de Noviembre de 2026',
+    readingTime: 'Lectura estimada: 3 min',
+    image: '/image2.jpeg',
+    imageAlt: 'Brazo robótico inteligente en línea de clasificación automatizada',
+    imageCaption: 'Sistemas de inteligencia artificial y automatización aplicados en el entorno contemporáneo.',
+    // Puntos de importancia extraídos textualmente del documento
+    importancePoints: [
+      'Permite realizar algunas actividades en menos tiempo, dejando espacio para enfocarnos en otras tareas importantes.',
+      'Mejora la comunicación, ya que facilita la traducción de idiomas.',
+      'Permite realizar algunas actividades en menos tiempo, dejando espacio para enfocarnos en otras tareas.',
+      'Permite buscar información, resolver dudas y comprender mejor algunos temas, siendo un apoyo para los estudiantes.',
+    ],
+  },
+
+  // PÁGINA 1: ¿Qué es la inteligencia artificial?
   page1WhatIs: {
     badge: 'Página 1',
-    title: 'La importancia de la inteligencia artificial en la actualidad',
-    subtitle: 'Fundamentos, características esenciales y relevancia contemporánea.',
+    title: '¿Qué es la inteligencia artificial?',
+    subtitle: 'Fundamentos, definición conceptual y características principales.',
     definition:
       'La inteligencia artificial básicamente, es lograr que las computadoras y los aparatos hagan cosas que normalmente haríamos nosotros, los humanos.\n\nO sea, la idea es que la máquina no solo siga órdenes mecánicas y ya, sino que piense un poquito, aprenda de los errores y resuelva problemas por su cuenta, ya sea intentando imitar cómo razonamos o buscando el camino más lógico para llegar a una solución.',
     characteristics: [
@@ -43,19 +65,19 @@ export const blogContent = {
           'Permite que algunas actividades se realicen de manera automática, reduciendo el trabajo repetitivo y facilitando diferentes procesos. Por ejemplo, en las fábricas se utilizan robots que realizan actividades como ensamblar piezas, empacar productos o clasificar materiales automáticamente, evitando que las personas tengan que hacer estas tareas repetidamente y permitiendo que los procesos sean más rápidos y sencillos.',
       },
     ],
+    image1: '/image1.jpeg',
+    image1Caption: 'Robots industriales que realizan actividades de ensamblaje y logística',
     currentImportance: [
       'Permite realizar algunas actividades en menos tiempo, dejando espacio para enfocarnos en otras tareas importantes.',
-      'Mejora la comunicación, ya que facilita la traducción de idiomas',
+      'Mejora la comunicación, ya que facilita la traducción de idiomas.',
       'Permite realizar algunas actividades en menos tiempo, dejando espacio para enfocarnos en otras tareas.',
       'Permite buscar información, resolver dudas y comprender mejor algunos temas, siendo un apoyo para los estudiantes.',
     ],
-    image1: '/image1.jpeg',
-    image1Caption: 'Robots industriales que realizan actividades de ensamblaje y logística',
     image2: '/image2.jpeg',
     image2Caption: 'Brazo robótico inteligente en línea de clasificación automatizada',
   },
 
-  // 2. Ventajas y aplicaciones
+  // PÁGINA 2: Ventajas y aplicaciones
   page2Advantages: {
     badge: 'Página 2',
     title: 'Ventajas y aplicaciones',
@@ -103,7 +125,7 @@ export const blogContent = {
         area: 'Educación',
         headline: 'Educación',
         description:
-          'Ayuda a  estudiantes a resolver dudas, investigar temas, prepararse para exámenes y crear planes de estudio. También facilita la comprensión de temas que pueden resultar difíciles.',
+          'Ayuda a estudiantes a resolver dudas, investigar temas, prepararse para exámenes y crear planes de estudio. También facilita la comprensión de temas que pueden resultar difíciles.',
       },
       {
         id: 'app-biz',
@@ -126,11 +148,11 @@ export const blogContent = {
     image2Caption: 'Asistentes virtuales inteligentes en la vida cotidiana del hogar',
   },
 
-  // 3. Retos y futuro de la tecnología (incluye opinión personal)
+  // PÁGINA 3: Retos y tendencias de la tecnología
   page3Challenges: {
     badge: 'Página 3',
-    title: 'Retos, futuro y opinión personal',
-    subtitle: 'Desafíos, riesgos asociados, tendencias y reflexión crítica sobre su impacto.',
+    title: 'Retos y tendencias futuras',
+    subtitle: 'Desafíos, riesgos asociados y modelos de aprendizaje emergentes.',
     challenges: [
       {
         id: 'risk-1',
@@ -148,7 +170,7 @@ export const blogContent = {
         id: 'risk-3',
         title: 'Disminución del pensamiento crítico',
         description:
-          'Al acostumbrarnos a utilizar la inteligencia artificial para resolverlo todo, podemos dejar de desarrollar nuestras propias capacidades para pensar, analizar y buscar soluciones. En el ámbito estudiantil, por ejemplo, muchas veces dejamos de utilizarla como una guía de aprendizaje y terminamos pidiéndole que realice nuestros trabajos completos, sin esforzarnos por comprender los temas.',
+          'Siento que, al acostumbrarnos a utilizar la inteligencia artificial para resolverlo todo, podemos dejar de desarrollar nuestras propias capacidades para pensar, analizar y buscar soluciones. En el ámbito estudiantil, por ejemplo, muchas veces dejamos de utilizarla como una guía de aprendizaje y terminamos pidiéndole que realice nuestros trabajos completos, sin esforzarnos por comprender los temas.',
       },
     ],
     futureTrends: [
@@ -162,7 +184,7 @@ export const blogContent = {
     ],
   },
 
-  // 4. Página exclusiva: Opinión personal sobre su impacto en la sociedad
+  // OPINIÓN PERSONAL (Integrada en Retos y Futuro / Página 3)
   opinionPage: {
     badge: 'Reflexión y postura',
     title: 'Opinión personal sobre su impacto en la sociedad',

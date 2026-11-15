@@ -12,8 +12,8 @@ export function WhatIsPage() {
       <PageHeader
         badge={page1WhatIs.badge}
         icon={Cpu}
-        title="La importancia de la inteligencia artificial en la actualidad"
-        subtitle={blogMeta.blogSubtitle}
+        title={page1WhatIs.title}
+        subtitle={page1WhatIs.subtitle}
       />
 
       <div style={{ marginBottom: '2rem' }}>
@@ -77,55 +77,49 @@ export function WhatIsPage() {
         </div>
       </section>
 
-      {/* Importancia en la actualidad */}
+      {/* Enlace destacado a la entrada del blog */}
       <section className="section-block">
-        <div className="section-header">
-          <Heading level={2}>Importancia en la actualidad</Heading>
-        </div>
-        <div className="grid-2" style={{ alignItems: 'stretch' }}>
-          <div
-            className="atom-surface atom-surface--padded"
-            style={{ display: 'flex', flexDirection: 'column', gap: '0.85rem' }}
-          >
-            <ul
-              style={{
-                margin: 0,
-                paddingLeft: '1.25rem',
-                display: 'flex',
-                flexDirection: 'column',
-                gap: '0.85rem',
-                color: 'var(--text-secondary)',
-                fontSize: '1rem',
-                lineHeight: 1.75,
-              }}
-            >
-              {page1WhatIs.currentImportance.map((point, i) => (
-                <li key={i}>{point}</li>
-              ))}
-            </ul>
-          </div>
-
+        <div
+          className="atom-surface atom-surface--padded"
+          style={{
+            display: 'flex',
+            alignItems: 'center',
+            justifyContent: 'space-between',
+            flexWrap: 'wrap',
+            gap: '1.25rem',
+            borderLeft: '4px solid var(--accent-primary)',
+          }}
+        >
           <div>
-            <ImageSlot
-              src={page1WhatIs.image2}
-              alt="Clasificación automatizada"
-              caption={page1WhatIs.image2Caption}
-            />
+            <span className="atom-badge atom-badge--accent" style={{ marginBottom: '0.5rem', display: 'inline-flex' }}>
+              Entrada publicada del blog
+            </span>
+            <Heading level={3} style={{ margin: '0.2rem 0 0.35rem' }}>
+              La importancia de la inteligencia artificial en la actualidad
+            </Heading>
+            <p style={{ margin: 0, color: 'var(--text-secondary)', fontSize: '0.95rem', lineHeight: 1.6 }}>
+              Consulta el artículo completo con los puntos clave sobre la relevancia y el impacto actual de esta tecnología.
+            </p>
           </div>
+          <Button to="/entrada" variant="primary" icon={ArrowRight}>
+            Leer entrada publicada
+          </Button>
         </div>
       </section>
-
 
       {/* Navegación al siguiente tema */}
       <div
         style={{
           marginTop: '2.5rem',
           display: 'flex',
-          justifyContent: 'flex-end',
+          justifyContent: 'space-between',
           flexWrap: 'wrap',
           gap: '1rem',
         }}
       >
+        <Button to="/" variant="secondary">
+          Volver al Inicio
+        </Button>
         <Button to="/ventajas" variant="primary" icon={ArrowRight}>
           Siguiente: 2. Ventajas y aplicaciones
         </Button>

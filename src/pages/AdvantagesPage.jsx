@@ -53,7 +53,7 @@ export function AdvantagesPage() {
 
       {/* Navegación */}
       <div style={{ marginTop: '2.5rem', display: 'flex', justifyContent: 'space-between', flexWrap: 'wrap', gap: '1rem' }}>
-        <Button to="/" variant="secondary">
+        <Button to="/que-es" variant="secondary">
           Anterior: 1. ¿Qué es?
         </Button>
         <Button to="/retos-futuro" variant="primary" icon={ArrowRight}>

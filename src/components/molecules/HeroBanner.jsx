@@ -1,4 +1,4 @@
-import { ArrowDown, ArrowRight, Image as ImageIcon } from 'lucide-react';
+import { ArrowRight, Image as ImageIcon, Newspaper } from 'lucide-react';
 import { Button, Heading } from '../atoms';
 
 export function HeroBanner({
@@ -30,16 +30,11 @@ export function HeroBanner({
           <p className="hero-banner__description">{description}</p>
 
           <div className="hero-banner__actions">
-            <a
-              href="#definicion"
-              className="atom-button atom-button--primary"
-              style={{ textDecoration: 'none' }}
-            >
-              <span>Explorar contenido</span>
-              <ArrowDown size={16} aria-hidden="true" />
-            </a>
+            <Button to="/entrada" variant="primary" icon={Newspaper}>
+              Leer entrada del blog
+            </Button>
             <Button
-              to="/ventajas"
+              to="/que-es"
               variant="secondary"
               icon={ArrowRight}
               style={{
@@ -48,7 +43,7 @@ export function HeroBanner({
                 borderColor: 'rgba(255,255,255,0.22)',
               }}
             >
-              2. Ventajas y usos
+              1. ¿Qué es?
             </Button>
           </div>
         </div>
